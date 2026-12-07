@@ -77,7 +77,9 @@ export function resolveTelemetryConfig(
   if (isCI()) {
     return { enabled: false, ...caps };
   }
-  if (fileConfig?.enabled === false) {
+  // Opt-in only: telemetry stays off unless the config explicitly enables it
+  // or PAPERCLIP_TELEMETRY_ENABLED=1 is set.
+  if (fileConfig?.enabled !== true && process.env.PAPERCLIP_TELEMETRY_ENABLED !== "1") {
     return { enabled: false, ...caps };
   }
 

@@ -551,7 +551,7 @@ Paperclip collects anonymous usage telemetry to help us understand how the produ
 Contributors changing emitted telemetry events should follow the [Telemetry Data Contract](packages/shared/src/telemetry/README.md).
 For proposed first-party events that are not in the generated contract yet, follow [Telemetry Workflow](doc/TELEMETRY_WORKFLOW.md).
 
-Telemetry is **enabled by default** and can be disabled with any of the following:
+**In this fork, telemetry is disabled by default.** It is only sent if you opt in with `PAPERCLIP_TELEMETRY_ENABLED=1` or `telemetry.enabled: true` in your config. Even when opted in, any of the following turns it off again:
 
 | Method               | How                                                     |
 | -------------------- | ------------------------------------------------------- |
