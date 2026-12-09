@@ -206,10 +206,20 @@ com um Paperclip vazio.
 
 ### Levar os seus dados para outra máquina
 
-1. Na máquina de origem, pare o servidor e gere um pacote:
+1. Na máquina de origem, pare o servidor **e o banco de dados**, e gere um pacote:
    ```bash
-   cd ~/Insight_Sales_advocacia- && pnpm dev:stop
+   cd ~/Insight_Sales_advocacia-
+   pnpm dev:stop
+
+   # O pnpm dev:stop não desliga o banco embutido (Postgres). Desligue-o de
+   # forma limpa, senão o pacote pode sair com o banco inconsistente:
+   PG_BIN=$(ls -d node_modules/.pnpm/@embedded-postgres+*/node_modules/@embedded-postgres/*/native/bin | head -1)
+   "$PG_BIN/pg_ctl" -D ~/.paperclip/instances/default/db stop -m fast -w || true
+   # "server stopped" ou "Is server running?" significam que o banco já está desligado.
+
    tar czf ~/paperclip-instance.tar.gz -C ~ .paperclip
+   chmod 600 ~/paperclip-instance.tar.gz
+   sha256sum ~/paperclip-instance.tar.gz   # anote, para conferir na outra máquina
    ```
 2. Copie o `paperclip-instance.tar.gz` para a outra máquina por um meio privado
    (pendrive, Drive pessoal, `scp`).
@@ -218,6 +228,7 @@ com um Paperclip vazio.
 3. Na outra máquina, siga os passos 1 a 5 deste guia, **pule o passo 6** (a chave
    já vem no pacote) e extraia:
    ```bash
+   sha256sum paperclip-instance.tar.gz   # tem que bater com o valor anotado
    tar xzf paperclip-instance.tar.gz -C ~
    ```
 4. Use **a mesma versão do código** nas duas máquinas (a mesma branch e o mesmo
